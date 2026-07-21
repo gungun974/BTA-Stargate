@@ -18,17 +18,8 @@
 		"main": [
 			"gungun974.stargate.StargateMod"
 		],
-		"initModels": [
-			"gungun974.stargate.StargateModels"
-		],
-		"beforeGameStart": [
-			"gungun974.stargate.StargateMod"
-		],
-		"afterGameStart": [
-			"gungun974.stargate.StargateMod"
-		],
-		"recipesReady": [
-			"gungun974.stargate.StargateRecipe"
+		"client": [
+			"gungun974.stargate.StargateClientMod"
 		]
 	},
 	"accessWidener": "stargate.accesswidener",
@@ -37,7 +28,9 @@
 	],
 	"depends": {
 		"minecraft": "*",
-		"fabricloader": ">=0.15.5"
+		"fabricloader": ">=${fabricloader}",
+		"halplibe": ">=${halplibe}",
+		"java": ">=${java}"
 	},
 	"suggests": {
 	}

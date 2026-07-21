@@ -33,36 +33,29 @@ public class StargateItems {
 		currentGeneratedId = StargateMod.startItemID;
 
 		STARGATE_WAND = new ItemBuilder(MOD_ID)
-			.setKey("item.stargate_wand")
 			.setCreativeInventoryPlacement(new CreativeInventoryPlacement.Category(CreativeInventoryCategory.MISCELLANEOUS))
-			.build((new ItemStargateWand(new NamespaceID(MOD_ID, "stargate_wand"), "stargate.stargate_wand", generateNexId())));
+			.build((new ItemStargateWand(new NamespaceID(MOD_ID, "stargate_wand"), "stargate_wand", generateNexId())));
 
 		ADDRESS_CARD = new ItemBuilder(MOD_ID)
-			.setKey("item.address_card")
 			.setTags(ItemTags.NOT_IN_CREATIVE_MENU)
-			.build((new ItemAddressCard(new NamespaceID(MOD_ID, "address_card"), "stargate.address_card", generateNexId())));
+			.build((new ItemAddressCard(new NamespaceID(MOD_ID, "address_card"), "address_card", generateNexId())));
 
 		NAQUADAH = new ItemBuilder(MOD_ID)
-			.setKey("item.naquadah")
 			.setCreativeInventoryPlacement(new CreativeInventoryPlacement.Category(CreativeInventoryCategory.MISCELLANEOUS))
-			.build((new Item(new NamespaceID(MOD_ID, "naquadah"), "stargate.naquadah", generateNexId())));
+			.build((new Item(new NamespaceID(MOD_ID, "naquadah"), "naquadah", generateNexId())));
 		NAQUADAH_DUST = new ItemBuilder(MOD_ID)
-			.setKey("item.naquadah_dust")
 			.setCreativeInventoryPlacement(new CreativeInventoryPlacement.Category(CreativeInventoryCategory.MISCELLANEOUS))
 			.build((new DangerousItemFood("item.naquadah_dust", MOD_ID + ":naquadah_dust", generateNexId(), -16, 16, false, 64)));
 		NAQUADAH_CRUDE_ALLOY = new ItemBuilder(MOD_ID)
-			.setKey("item.naquadah_crude_alloy")
 			.setCreativeInventoryPlacement(new CreativeInventoryPlacement.Category(CreativeInventoryCategory.MISCELLANEOUS))
-			.build((new Item(new NamespaceID(MOD_ID, "naquadah_crude_alloy"), "stargate.naquadah_crude_alloy", generateNexId())));
+			.build((new Item(new NamespaceID(MOD_ID, "naquadah_crude_alloy"), "naquadah_crude_alloy", generateNexId())));
 		NAQUADAH_ALLOY = new ItemBuilder(MOD_ID)
-			.setKey("item.naquadah_alloy")
 			.setCreativeInventoryPlacement(new CreativeInventoryPlacement.Category(CreativeInventoryCategory.MISCELLANEOUS))
-			.build((new Item(new NamespaceID(MOD_ID, "naquadah_alloy"), "stargate.naquadah_alloy", generateNexId())));
+			.build((new Item(new NamespaceID(MOD_ID, "naquadah_alloy"), "naquadah_alloy", generateNexId())));
 
 		CONTROL_CRYSTAL = new ItemBuilder(MOD_ID)
-			.setKey("item.control_crystal")
 			.setCreativeInventoryPlacement(new CreativeInventoryPlacement.Category(CreativeInventoryCategory.MISCELLANEOUS))
-			.build((new Item(new NamespaceID(MOD_ID, "control_crystal"), "stargate.control_crystal", generateNexId())));
+			.build((new Item(new NamespaceID(MOD_ID, "control_crystal"), "control_crystal", generateNexId())));
 	}
 
 }

@@ -11,7 +11,6 @@ import gungun974.stargate.gate.tiles.TileEntityStargatePegasus;
 import gungun974.stargate.gate.tiles.TileEntityStargateUniverse;
 import net.minecraft.client.render.EntityRendererDispatcher;
 import net.minecraft.client.render.TileEntityRenderDispatcher;
-import net.minecraft.client.render.block.color.BlockColorDispatcher;
 import net.minecraft.client.render.block.model.BlockModelDispatcher;
 import net.minecraft.client.render.block.model.BlockModelEmpty;
 import net.minecraft.client.render.item.model.ItemModelDispatcher;
@@ -19,14 +18,10 @@ import net.minecraft.client.render.item.model.ItemModelStandard;
 import net.minecraft.client.render.texture.stitcher.IconCoordinate;
 import net.minecraft.client.render.texture.stitcher.TextureRegistry;
 import net.minecraft.core.util.collection.NamespaceID;
-import turniplabs.halplibe.helper.ModelHelper;
-import turniplabs.halplibe.util.ModelEntrypoint;
 
 import static gungun974.stargate.StargateMod.MOD_ID;
 
-public class StargateModels implements ModelEntrypoint {
-
-	@Override
+public class StargateModels {
 	public void initBlockModels(BlockModelDispatcher dispatcher) {
 		final IconCoordinate a = TextureRegistry.getTexture("stargate:block/gate/milkyway_ring");
 
@@ -36,90 +31,104 @@ public class StargateModels implements ModelEntrypoint {
 			throw new RuntimeException(e);
 		}
 
-		ModelHelper.setBlockModel(StargateBlocks.STARGATE_MILKYWAY, () -> new BlockModelStargate<>(StargateBlocks.STARGATE_MILKYWAY, "stargate:block/gate/milkyway_ring"));
+		dispatcher.addDispatch(StargateBlocks.STARGATE_MILKYWAY, new BlockModelStargate<>(StargateBlocks.STARGATE_MILKYWAY, "stargate:block/gate/milkyway_ring"));
 
-		ModelHelper.setBlockModel(StargateBlocks.STARGATE_BUILD_PART_MILKYWAY, () -> new BlockModelStargateBuildPart<>(StargateBlocks.STARGATE_BUILD_PART_MILKYWAY, "stargate:block/gate/milkyway")
+		dispatcher.addDispatch(StargateBlocks.STARGATE_BUILD_PART_MILKYWAY, new BlockModelStargateBuildPart<>(StargateBlocks.STARGATE_BUILD_PART_MILKYWAY, "stargate:block/gate/milkyway")
 		);
 
-		ModelHelper.setBlockModel(StargateBlocks.STARGATE_PEGASUS, () -> new BlockModelStargate<>(StargateBlocks.STARGATE_PEGASUS, "stargate:block/gate/pegasus_ring"));
+		dispatcher.addDispatch(StargateBlocks.STARGATE_PEGASUS, new BlockModelStargate<>(StargateBlocks.STARGATE_PEGASUS, "stargate:block/gate/pegasus_ring"));
 
-		ModelHelper.setBlockModel(StargateBlocks.STARGATE_BUILD_PART_PEGASUS, () -> new BlockModelStargateBuildPart<>(StargateBlocks.STARGATE_BUILD_PART_PEGASUS, "stargate:block/gate/pegasus")
+		dispatcher.addDispatch(StargateBlocks.STARGATE_BUILD_PART_PEGASUS, new BlockModelStargateBuildPart<>(StargateBlocks.STARGATE_BUILD_PART_PEGASUS, "stargate:block/gate/pegasus")
 		);
 
-		ModelHelper.setBlockModel(StargateBlocks.STARGATE_UNIVERSE, () -> new BlockModelStargate<>(StargateBlocks.STARGATE_UNIVERSE, "stargate:block/gate/universe_ring"));
+		dispatcher.addDispatch(StargateBlocks.STARGATE_UNIVERSE, new BlockModelStargate<>(StargateBlocks.STARGATE_UNIVERSE, "stargate:block/gate/universe_ring"));
 
-		ModelHelper.setBlockModel(StargateBlocks.STARGATE_BUILD_PART_UNIVERSE, () -> new BlockModelStargateBuildPart<>(StargateBlocks.STARGATE_BUILD_PART_UNIVERSE, "stargate:block/gate/universe")
+		dispatcher.addDispatch(StargateBlocks.STARGATE_BUILD_PART_UNIVERSE, new BlockModelStargateBuildPart<>(StargateBlocks.STARGATE_BUILD_PART_UNIVERSE, "stargate:block/gate/universe")
 		);
 
-		ModelHelper.setBlockModel(StargateBlocks.DHD_MILKYWAY, () -> new BlockModelEmpty<>(StargateBlocks.DHD_MILKYWAY));
+		dispatcher.addDispatch(StargateBlocks.DHD_MILKYWAY, new BlockModelEmpty<>(StargateBlocks.DHD_MILKYWAY));
 
 		StargateMod.LOGGER.info("Block Models initialized.");
 	}
 
-	@Override
 	public void initItemModels(ItemModelDispatcher dispatcher) {
-		ModelHelper.setItemModel(StargateItems.STARGATE_WAND, () -> {
-			ItemModelStandard itemModelStandard = new ItemModelStandard(StargateItems.STARGATE_WAND, false);
-			itemModelStandard.icon = TextureRegistry.getTexture(new NamespaceID("minecraft", "item/stick"));
-			return itemModelStandard;
-		});
+		ItemModelStandard stargateWand =
+			new ItemModelStandard(StargateItems.STARGATE_WAND, false);
+		stargateWand.icon = TextureRegistry.getTexture(
+			new NamespaceID("minecraft", "item/stick")
+		);
+		dispatcher.addDispatch(StargateItems.STARGATE_WAND, stargateWand);
 
-		ModelHelper.setItemModel(StargateItems.ADDRESS_CARD, () -> {
-			ItemModelStandard itemModelStandard = new ItemModelAddressCard(StargateItems.ADDRESS_CARD, false);
-			itemModelStandard.icon = TextureRegistry.getTexture(new NamespaceID(MOD_ID, "item/address_card"));
-			return itemModelStandard;
-		});
+		ItemModelStandard addressCard =
+			new ItemModelAddressCard(StargateItems.ADDRESS_CARD, false);
+		addressCard.icon = TextureRegistry.getTexture(
+			new NamespaceID(MOD_ID, "item/address_card")
+		);
+		dispatcher.addDispatch(StargateItems.ADDRESS_CARD, addressCard);
 
-		ModelHelper.setItemModel(StargateItems.NAQUADAH, () -> {
-			ItemModelStandard itemModelStandard = new ItemModelStandard(StargateItems.NAQUADAH, false);
-			itemModelStandard.icon = TextureRegistry.getTexture(new NamespaceID(MOD_ID, "item/naquadah"));
-			return itemModelStandard;
-		});
+		ItemModelStandard naquadah =
+			new ItemModelStandard(StargateItems.NAQUADAH, false);
+		naquadah.icon = TextureRegistry.getTexture(
+			new NamespaceID(MOD_ID, "item/naquadah")
+		);
+		dispatcher.addDispatch(StargateItems.NAQUADAH, naquadah);
 
-		ModelHelper.setItemModel(StargateItems.NAQUADAH_DUST, () -> {
-			ItemModelStandard itemModelStandard = new ItemModelStandard(StargateItems.NAQUADAH_DUST, false);
-			itemModelStandard.icon = TextureRegistry.getTexture(new NamespaceID(MOD_ID, "item/naquadah_dust"));
-			return itemModelStandard;
-		});
+		ItemModelStandard naquadahDust =
+			new ItemModelStandard(StargateItems.NAQUADAH_DUST, false);
+		naquadahDust.icon = TextureRegistry.getTexture(
+			new NamespaceID(MOD_ID, "item/naquadah_dust")
+		);
+		dispatcher.addDispatch(StargateItems.NAQUADAH_DUST, naquadahDust);
 
-		ModelHelper.setItemModel(StargateItems.NAQUADAH_CRUDE_ALLOY, () -> {
-			ItemModelStandard itemModelStandard = new ItemModelStandard(StargateItems.NAQUADAH_CRUDE_ALLOY, false);
-			itemModelStandard.icon = TextureRegistry.getTexture(new NamespaceID(MOD_ID, "item/naquadah_crude_alloy"));
-			return itemModelStandard;
-		});
+		ItemModelStandard naquadahCrudeAlloy =
+			new ItemModelStandard(StargateItems.NAQUADAH_CRUDE_ALLOY, false);
+		naquadahCrudeAlloy.icon = TextureRegistry.getTexture(
+			new NamespaceID(MOD_ID, "item/naquadah_crude_alloy")
+		);
+		dispatcher.addDispatch(
+			StargateItems.NAQUADAH_CRUDE_ALLOY,
+			naquadahCrudeAlloy
+		);
 
-		ModelHelper.setItemModel(StargateItems.NAQUADAH_ALLOY, () -> {
-			ItemModelStandard itemModelStandard = new ItemModelStandard(StargateItems.NAQUADAH_ALLOY, false);
-			itemModelStandard.icon = TextureRegistry.getTexture(new NamespaceID(MOD_ID, "item/naquadah_alloy"));
-			return itemModelStandard;
-		});
+		ItemModelStandard naquadahAlloy =
+			new ItemModelStandard(StargateItems.NAQUADAH_ALLOY, false);
+		naquadahAlloy.icon = TextureRegistry.getTexture(
+			new NamespaceID(MOD_ID, "item/naquadah_alloy")
+		);
+		dispatcher.addDispatch(StargateItems.NAQUADAH_ALLOY, naquadahAlloy);
 
-		ModelHelper.setItemModel(StargateItems.CONTROL_CRYSTAL, () -> {
-			ItemModelStandard itemModelStandard = new ItemModelStandard(StargateItems.CONTROL_CRYSTAL, false);
-			itemModelStandard.icon = TextureRegistry.getTexture(new NamespaceID(MOD_ID, "item/control_crystal"));
-			return itemModelStandard;
-		});
+		ItemModelStandard controlCrystal =
+			new ItemModelStandard(StargateItems.CONTROL_CRYSTAL, false);
+		controlCrystal.icon = TextureRegistry.getTexture(
+			new NamespaceID(MOD_ID, "item/control_crystal")
+		);
+		dispatcher.addDispatch(StargateItems.CONTROL_CRYSTAL, controlCrystal);
 
-		ModelHelper.setItemModel(StargateBlocks.DHD_MILKYWAY.asItem(), () -> {
-			ItemModelStandard itemModelStandard = new ItemModelDHD(StargateBlocks.DHD_MILKYWAY.asItem(), false);
-			itemModelStandard.icon = TextureRegistry.getTexture(new NamespaceID(MOD_ID, "item/milkyway_dhd"));
-			return itemModelStandard;
-		});
+		ItemModelStandard milkyWayDhd =
+			new ItemModelDHD(StargateBlocks.DHD_MILKYWAY.asItem(), false);
+		milkyWayDhd.icon = TextureRegistry.getTexture(
+			new NamespaceID(MOD_ID, "item/milkyway_dhd")
+		);
+		dispatcher.addDispatch(
+			StargateBlocks.DHD_MILKYWAY.asItem(),
+			milkyWayDhd
+		);
 
-		ModelHelper.setItemModel(StargateBlocks.DHD_PEGASUS.asItem(), () -> {
-			ItemModelStandard itemModelStandard = new ItemModelDHD(StargateBlocks.DHD_PEGASUS.asItem(), false);
-			itemModelStandard.icon = TextureRegistry.getTexture(new NamespaceID(MOD_ID, "item/pegasus_dhd"));
-			return itemModelStandard;
-		});
+		ItemModelStandard pegasusDhd =
+			new ItemModelDHD(StargateBlocks.DHD_PEGASUS.asItem(), false);
+		pegasusDhd.icon = TextureRegistry.getTexture(
+			new NamespaceID(MOD_ID, "item/pegasus_dhd")
+		);
+		dispatcher.addDispatch(
+			StargateBlocks.DHD_PEGASUS.asItem(),
+			pegasusDhd
+		);
 	}
 
-	@Override
 	public void initEntityModels(EntityRendererDispatcher entityRendererDispatcher) {
 
 	}
 
-
-	@Override
 	public void initTileEntityModels(TileEntityRenderDispatcher dispatcher) {
 		dispatcher.assignRenderer(TileEntityStargateMilkyWay.class, new TileEntityRenderStargateMilkyWay());
 		dispatcher.assignRenderer(TileEntityStargatePegasus.class, new TileEntityRenderStargatePegasus());
@@ -129,10 +138,6 @@ public class StargateModels implements ModelEntrypoint {
 		dispatcher.assignRenderer(TileEntityDHDPegasus.class, new TileEntityRendererDHDPegasus());
 
 		StargateMod.LOGGER.info("Tile Entity Models initialized.");
-	}
-
-	@Override
-	public void initBlockColors(BlockColorDispatcher dispatcher) {
 	}
 }
 

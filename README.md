@@ -151,5 +151,5 @@ Finally, craft and place a DHD near your gate to dial other Stargates.
 ## Requirements
 
 - **BTA** (https://www.betterthanadventure.net)
-- **Babric for BTA** https://github.com/Turnip-Labs/babric-instance-repo/releases/tag/v7.3_04
+- **Babric for BTA** https://github.com/Turnip-Labs/babric-instance-repo/releases/tag/v8.0
 - **HalpLibe** (https://github.com/Turnip-Labs/bta-halplibe)

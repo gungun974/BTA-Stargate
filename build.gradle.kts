@@ -15,7 +15,9 @@ base.archivesName = modName
 group = modGroup.get()
 version = modVersion.get()
 loom {
-	customMinecraftMetadata.set("https://downloads.betterthanadventure.net/bta-client/${libs.versions.btaChannel.get()}/${libs.versions.bta.get()}/manifest.json")
+	val btaChannel = libs.versions.btaChannel.get()
+	val btaVersion = (if (btaChannel == "nightly") "" else "v") + libs.versions.bta.get()
+	customMinecraftMetadata.set("https://downloads.betterthanadventure.net/bta-client/${btaChannel}/$btaVersion/manifest.json")
 	accessWidenerPath = file("src/main/resources/stargate.accesswidener")
 }
 repositories {
@@ -68,7 +70,7 @@ dependencies {
 	implementation(libs.log4j.api12)
 	implementation(libs.gson)
 
-	implementation("gungun974:computercraft:1.96.14-v8.0-pre2")
+	implementation("gungun974:computercraft:1.96.14-v8.0")
 
 	implementation(libs.commonsLang3)
 	include(libs.commonsLang3)
