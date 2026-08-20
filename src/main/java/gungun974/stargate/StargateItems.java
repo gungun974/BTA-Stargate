@@ -45,7 +45,7 @@ public class StargateItems {
 			.build((new Item(new NamespaceID(MOD_ID, "naquadah"), "naquadah", generateNexId())));
 		NAQUADAH_DUST = new ItemBuilder(MOD_ID)
 			.setCreativeInventoryPlacement(new CreativeInventoryPlacement.Category(CreativeInventoryCategory.MISCELLANEOUS))
-			.build((new DangerousItemFood("item.naquadah_dust", MOD_ID + ":naquadah_dust", generateNexId(), -16, 16, false, 64)));
+			.build((new DangerousItemFood("naquadah_dust", MOD_ID + ":naquadah_dust", generateNexId(), -16, 16, false, 64)));
 		NAQUADAH_CRUDE_ALLOY = new ItemBuilder(MOD_ID)
 			.setCreativeInventoryPlacement(new CreativeInventoryPlacement.Category(CreativeInventoryCategory.MISCELLANEOUS))
 			.build((new Item(new NamespaceID(MOD_ID, "naquadah_crude_alloy"), "naquadah_crude_alloy", generateNexId())));
